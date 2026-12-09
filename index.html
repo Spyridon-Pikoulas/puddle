@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Puddle: the UV index, your burn time and a word when to reapply, for iPhone</title>
+  <meta name="description" content="The UV index hour by hour, your skin’s burn time and a word when to reapply, from a pig in a straw hat. The UV index hour by hour ten days ahead, how long your skin takes to burn, sun sessions with a word when to reapply sunscreen, for the whole family, on iPhone.">
+  <meta name="theme-color" content="#FFF8EC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1610" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://puddle.pikoulas.com/">
+  <meta property="og:title" content="Puddle">
+  <meta property="og:description" content="The UV index hour by hour, your skin’s burn time and a word when to reapply, from a pig in a straw hat.">
+  <meta property="og:image" content="https://puddle.pikoulas.com/media/icon.jpg">
+  <link rel="icon" href="/media/favicon.png">
+  <link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/" translate="no" aria-current="page"><img src="/media/favicon.png" alt="" width="32" height="32">Puddle</a>
+    <nav aria-label="Help and policies"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="pitch">
+        <h1>The UV index hour by hour, your skin’s burn time and a word when to reapply, from a pig in a straw hat.</h1>
+        <p class="lede">Puddle shows the UV index where you are, hour by hour ten days ahead, the hours you need protection and how long your skin takes to burn. Pigs burn too, and Puddle knows it: he goes from the field to his parasol to the barn’s shade as the UV climbs.</p>
+        <div class="get">
+          <p class="store soon">Coming soon to the App Store</p>
+          <p class="note">For iPhone. Today’s and tomorrow’s UV, your burn time and the sun-safety guide are free.</p>
+        </div>
+      </div>
+
+      <figure class="field">
+        <img class="pig" src="/media/puddle-parasol.webp" alt="Puddle, a pink pig in a straw hat with a blue ribbon, sitting on a striped towel under his parasol" width="459" height="480">
+        <div class="card" role="img" aria-label="An example day, not a forecast: the UV index rises from 0 after sunrise to a peak of 9, very high, at 13:00, and falls back to 0 before sunset; the hours it is 3 or more, 10:00 to 16:00, are shaded">
+          <p class="head"><span>An example day</span><span class="peak">9 <small>peak UV</small></span></p>
+          <svg viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="who" gradientUnits="userSpaceOnUse" x1="0" y1="116" x2="0" y2="6">
+                <stop class="low" offset="0"/><stop class="low" offset="0.227"/>
+                <stop class="moderate" offset="0.227"/><stop class="moderate" offset="0.5"/>
+                <stop class="high" offset="0.5"/><stop class="high" offset="0.682"/>
+                <stop class="very-high" offset="0.682"/><stop class="very-high" offset="0.955"/>
+                <stop class="extreme" offset="0.955"/><stop class="extreme" offset="1"/>
+              </linearGradient>
+            </defs>
+            <path class="band" d="M100 86 L105 80.2 L110 74 L115 67.5 L120 60.8 L125 54.1 L130 47.6 L135 41.6 L140 36.3 L145 32 L150 28.7 L155 26.7 L160 26 L165 26.7 L170 28.7 L175 32 L180 36.3 L185 41.6 L190 47.6 L195 54.1 L200 60.8 L205 67.5 L210 74 L215 80.2 L220 86 Z"/>
+            <line class="three" x1="0" y1="86" x2="320" y2="86"/>
+            <path class="curve" pathLength="1" d="M0 116 L10 115.9 L20 115.8 L30 115.5 L40 114.9 L50 113.8 L60 111.7 L70 108.4 L80 103.2 L90 95.8 L100 86 L110 74 L120 60.8 L130 47.6 L140 36.3 L150 28.7 L160 26 L170 28.7 L180 36.3 L190 47.6 L200 60.8 L210 74 L220 86 L230 95.8 L240 103.2 L250 108.4 L260 111.7 L270 113.8 L280 114.9 L290 115.5 L300 115.8 L310 115.9 L320 116"/>
+          </svg>
+          <p class="window">Protection needed today from 10:00 to 16:00 <small>Peak at 13:00, <span class="very-high">very high</span></small></p>
+          <p class="example">An example, not a forecast.</p>
+        </div>
+      </figure>
+    </section>
+    <script>
+      // The curve draws once half the card is on screen: on a phone it starts below the fold.
+      (() => {
+        const hero = document.querySelector('.hero');
+        hero.classList.add('waiting');
+        new IntersectionObserver((seen, watch) => {
+          if (!seen[0].isIntersecting) return;
+          watch.disconnect();
+          hero.classList.remove('waiting');
+        }, { threshold: 0.5 }).observe(hero.querySelector('.card'));
+      })();
+    </script>
+
+    <section class="trip" aria-labelledby="trip">
+      <h2 id="trip">From the field to the barn’s shade</h2>
+      <ol class="screens">
+        <li>
+          <img src="/media/shot-01.webp" alt="Today: Puddle, the UV index now in a ring in its band’s colour with its advice and the burn time, and the day’s hours with the hours of protection shaded" width="600" height="1304" loading="lazy">
+          <h3>The UV, hour by hour</h3>
+          <p>The UV index now and hour by hour from Apple Weather, the hours protection is needed and the day’s peak.</p>
+        </li>
+        <li>
+          <img src="/media/shot-02.webp" alt="The guide’s skin types: the six types, each with its time to a burn’s dose for bare skin at UV 8" width="600" height="1304" loading="lazy">
+          <h3>Your skin’s burn time</h3>
+          <p>How long your skin takes to burn, by skin type. An estimate. Skin can burn sooner, and there is no safe time to stay out.</p>
+        </li>
+        <li>
+          <img src="/media/shot-03.webp" alt="A sun session: how long you’ve been out, a ring with the share of a burn’s dose for the most sensitive skin out, the next coat of sunscreen, and the Sunscreen on and Back inside buttons" width="600" height="1304" loading="lazy">
+          <h3>A word when to reapply</h3>
+          <p>Puddle counts the sun’s dose while you’re out and keeps the time for the next coat: for a pig, another roll in the mud. On the Lock Screen too.</p>
+        </li>
+        <li>
+          <img src="/media/shot-04.webp" alt="Ten days ahead: each day’s highest UV in its band’s colour, the hours protection is needed and its sky" width="600" height="1304" loading="lazy">
+          <h3>Ten days ahead</h3>
+          <p>Each day’s highest UV and the hours protection is needed, for the week’s plans outside.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="price" aria-labelledby="price">
+      <h2 id="price">Free, and Pro</h2>
+      <div class="offers">
+        <div class="offer">
+          <h3>Free, always</h3>
+          <p>The UV and your burn time are never behind a paywall.</p>
+          <ul>
+            <li>The UV now and hour by hour, today and tomorrow</li>
+            <li>The hours protection is needed</li>
+            <li>Your skin type’s burn time</li>
+            <li>One place, and a morning word on the day’s UV</li>
+            <li>The sun-safety guide</li>
+          </ul>
+        </div>
+        <div class="offer pro">
+          <h3>Puddle Pro</h3>
+          <p><span class="amount">$3.99</span> a month, <span class="amount">$24.99</span> a year with a 7-day free trial, or <span class="amount">$49.99</span> once. The App Store shows the price in your currency before you buy.</p>
+          <ul>
+            <li><b>Ten days of UV ahead,</b> hour by hour.</li>
+            <li><b>Sun sessions</b> with a word when to reapply, and a Live Activity.</li>
+            <li><b>A word when the UV climbs</b> to your level.</li>
+            <li><b>The whole family’s skin types,</b> the most sensitive first.</li>
+            <li><b>Widgets</b> and more places.</li>
+            <li><b>Apple Health:</b> your sessions’ UV.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="notes">
+      <div>
+        <h2>Sun safety, not medical care</h2>
+        <p>Puddle shows the UV index from Apple Weather and estimates for your skin type. He is not a medical device and does not give medical advice. Burn times are estimates; skin can burn sooner, even on cloudy days. Sunscreen is one part of protection, with shade, clothing, a hat and sunglasses. See a doctor about any new or changing spot on your skin.</p>
+      </div>
+      <div>
+        <h2>Yours alone</h2>
+        <p>No account and no server of ours: your family’s skin types and your sun sessions are on your iPhone, in Apple Health if you connect it, and nowhere else. Only the place you choose goes to Apple’s weather service, for its forecast. <a href="/privacy/">The privacy policy</a> says what is kept and where.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <nav aria-label="More"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:spyridwn.pd@gmail.com">spyridwn.pd@gmail.com</a></nav>
+    <p>Puddle is made by <a href="https://pikoulas.com/">Spyridon Pikoulas</a>. This site sets no cookies and counts no visits. The UV in the app comes from Apple Weather. Puddle’s pictures were made with AI image generation.</p>
+    <p>Apple, iPhone, Apple Health, Apple Weather and App Store are trademarks of Apple Inc.</p>
+  </footer>
+</body>
+</html>
